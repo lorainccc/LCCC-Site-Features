@@ -78,17 +78,18 @@ class Badge_Widget extends WP_Widget {
 	public function widget( $args, $instance ) {
 		
 		$numberofposts = $instance['numberofposts'];
-		$mediumdisplay= round($numberofposts/2, 0, PHP_ROUND_HALF_DOWN);
+		//$mediumdisplay= round($numberofposts/2, 0, PHP_ROUND_HALF_DOWN);
+		$mediumdisplay=$numberofposts;
 		$widgetcategory = $instance['category'];
-			$badge_orientation = $instance['badge-orientation'];	
-	
+		$badge_orientation = $instance['badge-orientation'];	
+
 		if(	$badge_orientation == 'horizontal'){?>
 			<div class="row small-up-1 medium-up-<?php echo $mediumdisplay ?> large-up-<?php echo $numberofposts ?>">
   <?php
 				$badgeargs=array(
 					'post_type' => 'badges',
 					'post_status' => 'publish',
-  			'posts_per_page' => $numberofposts,
+  					'posts_per_page' => $numberofposts,
 					);	
 					$newbadges = new WP_Query($badgeargs);
 					if ( $newbadges->have_posts() ) :
@@ -96,19 +97,24 @@ class Badge_Widget extends WP_Widget {
 					$bgcolor = badge_metabox_get_meta('badge_metabox_color_scheme_select');
 					$icon = badge_metabox_get_meta('badge_metabox_icon_selector');
 					$redirectlink= badge_metabox_get_meta('badge_metabox_redirect_link');
+					$lc_title = get_the_title();
 				?>
-						<a href="<?php echo $redirectlink; ?>">
-								<div class="column lccc-badge  <?php echo $bgcolor; ?>">
-								  		<div class="small-3 columns medium-3 large-3 columns icon-container">
-												<div class="small-3 columns medium-3 large-3 columns icon <?php echo $icon; ?>">
-									
-									 		</div>
-									 </div>
-										<div class="small-9 columns medium-9 large-9 columns icon">
-															<?php echo 'hello'; ?>
-									 </div>
+						<div class="column lccc-badge-horz <?php echo $bgcolor; ?>" aria-label="<?php echo $lc_title; ?> Badge">
+						<a href="<?php echo $redirectlink; ?>" class="lc-badge-link">
+							<div class="column lccc-badge">
+								<div class="small-3 columns medium-3 large-3 columns icon-container">
+									<div class="small-3 columns medium-3 large-3 columns icon <?php echo $icon; ?>">
+						
 								</div>
-							</a>
+									</div>
+									<div class="small-9 columns medium-9 large-9 columns badge-text">
+												<?php the_title('<h2>','</h2>'); ?>
+												<?php the_content('<p>','</p>'); ?>
+
+								</div>
+								</div>
+						</a>						</div>
+							
 							<?php
 							endwhile;
 					endif;																																					
@@ -130,16 +136,17 @@ class Badge_Widget extends WP_Widget {
 				$bgcolor = badge_metabox_get_meta('badge_metabox_color_scheme_select');
 			$icon = badge_metabox_get_meta('badge_metabox_icon_selector');
 				$redirectlink= badge_metabox_get_meta('badge_metabox_redirect_link');
+				$lc_title = get_the_title();
 				?>
-				<a href="<?php echo $redirectlink; ?>">
-								<div class="column lccc-badge <?php echo $bgcolor; ?>">
+				<a href="<?php echo $redirectlink; ?>" class="lc-badge-link">
+								<div class="column lccc-badge <?php echo $bgcolor; ?>" aria-label="<?php echo $lc_title; ?> Badge">
 										<div class="small-3 columns medium-3 large-3 columns icon-container">
 												<div class="small-3 columns medium-3 large-3 columns icon <?php echo $icon; ?>">
 									
 									 		</div>
 									 </div>
 										<div class="small-9 columns medium-9 large-9 columns badge-text">
-															<?php the_title('<h3>','</h3>'); ?>
+															<?php the_title('<h2>','</h2>'); ?>
 															<?php the_content('<p>','</p>'); ?>
 									 </div>
 								</div>
@@ -246,5 +253,8 @@ echo '<option value="' . $option . '" id="' . $option . '"', $badgeorientation =
 	} // end deactivate
 	
 } // end class
-add_action( 'widgets_init', create_function( '', 'register_widget("Badge_Widget");' ) );
+
+add_action( 'widgets_init', function(){
+	register_widget("Badge_Widget");
+});
 ?>
