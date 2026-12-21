@@ -1,0 +1,115 @@
+body{
+    font-family: 'Open Sans';
+    background-color: #fff;
+}
+
+ul.bullet-clipboard, ul.bullet-arrow, ul.bullet-checkbox, ul.checkbox_empty{
+    list-style-type:none;
+    margin:0
+   }
+   
+   ul.bullet-clipboard link, ul.bullet-arrow link, ul.bullet-checkbox link, ul.checkbox_empty link{
+    text-indent:-1.4em
+   }
+   
+   ul.bullet-clipboard li, ul.bullet-arrow li, ul.bullet-checkbox li, ul.checkbox_empty li{
+    margin:5px 0 0 0;
+    padding:0 0 15px 0
+   }
+
+   /* Clipboard Bullets */
+   
+   ul.bullet-clipboard li:before{
+    font-family: "Material Symbols Outlined";
+    font-size: 38px;
+    font-weight: 400;
+    position: absolute;
+    color: #606060;
+    content: "assignment";
+    margin: -8px 0 0 -40px;
+  }
+
+  /* Arrow Bullets */
+  
+  ul.bullet-arrow li:before{
+    font-family: "Material Symbols Outlined";
+    font-size: 38px;
+    font-weight: 400;
+    position: absolute;
+    color: #606060;
+    content: "arrow_circle_right";
+    margin: -8px 0 0 -40px;
+  }
+   
+  /* Checkbox Bullets */
+
+   ul.bullet-checkbox li:before{
+     font-family: "Material Symbols Outlined";
+     font-size: 38px;
+     font-weight: 400;
+     position: absolute;
+     color: #606060;
+     content: "check_box";
+     margin: -8px 0 0 -40px;
+   }
+   
+  
+  /* Checkbox Empty Bullets */
+
+   ul.bullet-checkbox_empty li:before{
+     font-family: "Material Symbols Outlined";
+     font-size: 38px;
+     font-weight: 400;
+     position: absolute;
+     color: #606060;
+     content: "check_box_outline_blank";
+     margin: -8px 0 0 -40px;
+   }
+
+   .lc-google-icons {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    display: inline-block;
+    line-height: 1;
+    text-transform: none;
+    letter-spacing: normal;
+    word-wrap: normal;
+    white-space: nowrap;
+    direction: ltr;
+  
+    /* Support for all WebKit browsers. */
+    -webkit-font-smoothing: antialiased;
+    /* Support for Safari and Chrome. */
+    text-rendering: optimizeLegibility;
+  
+    /* Support for Firefox. */
+    -moz-osx-font-smoothing: grayscale;
+  
+    /* Support for IE. */
+    font-feature-settings: 'liga';
+  }
+
+/* Link Buttons */
+
+a.blue-button{background:-webkit-gradient(linear,left top,left bottom,from(#1790e0),color-stop(50%,#1583cc),color-stop(51%,#147cc2),to(#1376b8));background:linear-gradient(to bottom,#1790e0 0,#1583cc 50%,#147cc2 51%,#1376b8 100%);font-weight:500;line-height:1.5;letter-spacing:.05em;border-radius:.25em;padding:10px;color:#fff;display:inline-block;text-align:center}
+a.blue-button-250{background:-webkit-gradient(linear,left top,left bottom,from(#1790e0),color-stop(50%,#1583cc),color-stop(51%,#147cc2),to(#1376b8));background:linear-gradient(to bottom,#1790e0 0,#1583cc 50%,#147cc2 51%,#1376b8 100%);font-weight:500;line-height:1.5;letter-spacing:.05em;border-radius:.25em;padding:10px;color:#fff;display:inline-block;min-width:250px;max-width:250px;text-align:center;font-weight:700;}
+a.blue-button-300{background:-webkit-gradient(linear,left top,left bottom,from(#1790e0),color-stop(50%,#1583cc),color-stop(51%,#147cc2),to(#1376b8));background:linear-gradient(to bottom,#1790e0 0,#1583cc 50%,#147cc2 51%,#1376b8 100%);font-weight:500;line-height:1.5;letter-spacing:.05em;border-radius:.25em;padding:10px;color:#fff;display:inline-block;min-width:300px;max-width:300px;text-align:center;font-weight:700;}
+
+a.teal-button 
+{
+background:-webkit-gradient(linear,left top,left bottom,from(#16cce1),color-stop(50%,#11a0b1),color-stop(51%,#0f9bab),to(#0D8896));
+background:linear-gradient(to bottom,#16cce1 0,#11a0b1 50%,#0f9bab 51%,#0D8896 100%);
+}
+
+a.dark-red-button  
+{
+background:-webkit-gradient(linear,left top,left bottom,from(#ee2f23),color-stop(50%,#b7231a),color-stop(51%,#b22219),to(#9e1e16));
+background:linear-gradient(to bottom,#ee2f23 0,#b7231a 50%,#b22219 51%,#9e1e16 100%);
+color: #fff;
+}
+
+a.teal-button:hover, a.teal-button:focus, a.dark-red-button :hover, a.dark-red-button :focus{ 
+	color: #fff;
+}
+
